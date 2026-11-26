@@ -3,11 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<title>Redirecting…</title>
-</head>
-<body>
-<p id="m">Redirecting…</p>
-<script id="maria-links" type="application/json">{"comforting-ground-beef-goulash":"https://laurameals.com/comforting-ground-beef-goulash/","creamy-one-pot-beef-shells":"https://laurameals.com/creamy-one-pot-beef-shells/","crockpot-meatloaf":"https://laurameals.com/crockpot-meatloaf/","crockpot-rotel-dip-with-ground-beef":"https://laurameals.com/crockpot-rotel-dip-with-ground-beef/","dirty-rice-with-ground-beef":"https://laurameals.com/dirty-rice-with-ground-beef/","easy-ground-beef-potato":"https://laurameals.com/easy-ground-beef-potato/","french-onion-ground-beef-rice-casserole":"https://laurameals.com/french-onion-ground-beef-rice-casserole/","garlic-parmesan-bowtie-pasta-with-beef":"https://laurameals.com/garlic-parmesan-bowtie-pasta-with-beef/","ground-beef-and-dumplings":"https://laurameals.com/ground-beef-and-dumplings/","ground-beef-enchiladas-one-pan-meal-for-the-family":"https://laurameals.com/ground-beef-enchiladas-one-pan-meal-for-the-family/"}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>laurameals.com</title>
+<style>html,body{margin:0;background:#fff}</style>
+<script id="maria-links" type="application/json">{"comforting-ground-beef-goulash":"https://laurameals.com/comforting-ground-beef-goulash/","creamy-one-pot-beef-shells":"https://laurameals.com/creamy-one-pot-beef-shells/","crockpot-meatloaf":"https://laurameals.com/crockpot-meatloaf/","crockpot-rotel-dip-with-ground-beef":"https://laurameals.com/crockpot-rotel-dip-with-ground-beef/","dirty-rice-with-ground-beef":"https://laurameals.com/dirty-rice-with-ground-beef/","easy-ground-beef-potato":"https://laurameals.com/easy-ground-beef-potato/","french-onion-ground-beef-rice-casserole":"https://laurameals.com/french-onion-ground-beef-rice-casserole/","garlic-parmesan-bowtie-pasta-with-beef":"https://laurameals.com/garlic-parmesan-bowtie-pasta-with-beef/","ground-beef-and-dumplings":"https://laurameals.com/ground-beef-and-dumplings/","ground-beef-enchiladas-one-pan-meal-for-the-family":"https://laurameals.com/ground-beef-enchiladas-one-pan-meal-for-the-family/","delicious-crockpot-steak-bites":"https://laurameals.com/delicious-crockpot-steak-bites/","delicious-slow-cooker-tuscan-chicken":"https://laurameals.com/delicious-slow-cooker-tuscan-chicken/","easy-crockpot-beef-tips-noodles":"https://laurameals.com/easy-crockpot-beef-tips-noodles/","easy-crockpot-chili-colorado":"https://laurameals.com/easy-crockpot-chili-colorado/","fork-tender-juicy-beef-that-cooks-itself":"https://laurameals.com/fork-tender-juicy-beef-that-cooks-itself/"}</script>
 <script>
 (function () {
   var links = JSON.parse(document.getElementById("maria-links").textContent);
@@ -16,7 +15,7 @@
   try { slug = decodeURIComponent(parts.shift() || ""); } catch (e) {}
   slug = slug.toLowerCase().replace(/\/+$/, "");
   var to = links[slug];
-  if (!to) { document.title = "Page not found"; document.getElementById("m").textContent = "Page not found."; return; }
+  if (!to) { document.title = "Page not found"; document.addEventListener("DOMContentLoaded", function () { document.body.textContent = "Page not found."; }); return; }
   var extra = parts.filter(Boolean).join("&");
   if (extra) {
     var h = to.indexOf("#"), hash = h < 0 ? "" : to.slice(h), u = h < 0 ? to : to.slice(0, h);
@@ -25,5 +24,7 @@
   location.replace(to);
 })();
 </script>
+</head>
+<body>
 </body>
 </html>
